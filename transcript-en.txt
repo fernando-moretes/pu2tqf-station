@@ -1,15 +1,28 @@
-Hello from Brazil! I'm Fernando, Papa Uniform Two Tango Quebec Foxtrot. Welcome to my station in São Bernardo do Campo, in the state of São Paulo.
+PU2TQF: A small station. A world of signals.
+English narration, AI-generated with Fernando's authorized voice profile.
 
-By profession, I'm a solutions architect. Software engineering, cloud infrastructure, and cybersecurity are part of my world. I enjoy connecting ideas through Python, automation, and practical experiments. Amateur radio brings that same curiosity into the air.
+CQ CQ CQ, this is PU2TQF, calling CQ and standing by.
 
-My station is small, but every signal opens a door. On H F, I use a compact u S D X transceiver with roughly three to five watts of radio frequency output. An outdoor antenna and digital modes help me explore what low power can achieve. My first F T eight contact was with Chile, on November seventh, twenty twenty-six.
+Oh! Hello. You actually came back to my call. Welcome to my shack. I'm Fernando, from São Bernardo do Campo, Brazil. Grid square GG66. Pull up a chair, the rig is warm.
 
-Behind the radio, a Raspberry Pi and my home laboratory help with audio, logging, and monitoring. I like building dashboards that turn signals into stories. A reception report is not the same as a completed contact, and I enjoy learning what the data really tells us.
+By day, I'm a solutions architect. Cloud, software and cybersecurity. By night? Well, also software. But now it talks to antennas.
 
-There is much more to hear. With software defined radio, I explore aircraft signals, weather balloons, F M station information, and satellite reception. Some experiments work, others become useful notes for the next attempt. Following a tiny weather transmitter through the atmosphere is a wonderful reminder of how much is happening above us.
+This is my main station: a tiny uSDX+, putting out about 5 watts. That's QRP, low power. Roughly a phone charger with very big dreams. It feeds an outdoor antenna for 10 metres.
 
-I also enjoy local V H F and U H F communication, and digital voice through a hotspot and the BrandMeister network. That worldwide connection uses the internet alongside radio. Different technologies, different paths, and plenty to learn.
+Saturday, 7 November 2026. A little FT8 signal climbed over the Andes. And CE3UOB in Chile came back. First QSO in the log. Five watts, over the mountains. Not bad for a phone charger.
 
-Away from the microphone, you may find me learning Morse code, experimenting with LoRa and Meshtastic, working with E S P thirty-two boards, or designing a three D printed enclosure. My workshop is a meeting point for radio, software, and hands-on curiosity.
+Then 10 metres woke up. Today the log holds 448 contacts, 39 DXCC entities and all six continents. The farthest one? JA2JNA in Japan. 18,520 kilometres. On 5 watts. QRP: small power, big smile.
 
-I share what I learn through my projects, station notes, and the Escuta Aberta educational radio listening project. If we meet on the bands, I would love to exchange a contact and hear your story. Thanks for visiting my station. Seventy-three from Fernando, Papa Uniform Two Tango Quebec Foxtrot!
+Behind the radio there's a home lab and a few Raspberry Pis. Software keeps the station on frequency, logs every contact and sends the confirmations. And I build dashboards to understand what the band is doing. A signal I heard is not a contact I made. The data keeps me honest.
+
+I'm also a happy listener. SDR receivers pick up aircraft over São Paulo, shortwave, broadcast stations. The sky is surprisingly chatty. QRM, QRN, QSB. Interference, static, fading. I've heard them all.
+
+On VHF and UHF I talk on DMR through BrandMeister, with a hotspot joining radio and internet. Talkgroup 91, anyone?
+
+This community gave me so much that I started giving back in the language I know best: code. Three free firmware projects: a community edition for the ESP32 pocket hotspot, QRV Hotspot for the Raspberry Pi... ...and QRV Radio for the Baofeng DM-1701, the very same radio that started my journey. All open source, all install from the browser.
+
+Worked me? There's a QSL postcard waiting for you, with a real photo of Brazil. And yes, I collect the awards too. Nine so far. The wall is getting nervous.
+
+Next on the list: more CW, better antennas, satellites and portable operation. My Morse is still slow, so if you hear me: QRS, please. Send slower. Patience is a QRP virtue.
+
+Thanks for the contact. You're 5-9 in my book. PU2TQF. 73, and see you on the bands. Clear.
