@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PU2TQF station console</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#1a1410;color:#f3e6cc;font:15px/1.5 Georgia,"Times New Roman",serif}
+.rig{max-width:1000px;margin:0 auto;padding:14px}
+.face{background:linear-gradient(180deg,#3a2c21,#241a13 60%,#1c140e);border:2px solid #6b5236;border-radius:18px;
+  box-shadow:inset 0 2px 0 rgba(255,220,160,.15),inset 0 -6px 16px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.6);padding:16px 18px 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.badge{font:700 12px/1 "Courier New",monospace;letter-spacing:.25em;color:#c9a86a;text-transform:uppercase}
+.lamps{display:flex;gap:14px;font:700 11px "Courier New",monospace;letter-spacing:.15em;color:#a08a68}
+.lamp{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:#3b2a1c;box-shadow:inset 0 1px 2px #000}
+.lamp.rx{background:#59e07a;box-shadow:0 0 8px #59e07a}
+.lamp.tx.on{background:#ff5a3c;box-shadow:0 0 10px #ff5a3c}
+.lamp.pwr{background:#ffb347;box-shadow:0 0 8px #ffb347}
+.glass{background:radial-gradient(ellipse at 50% 0%,#20301f,#0b130c 70%);border:3px solid #8a6b45;border-radius:12px;
+  box-shadow:inset 0 0 24px rgba(0,0,0,.9);padding:14px 16px;display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:center}
+.vfo{font:700 clamp(30px,6.4vw,58px)/1 "Courier New",monospace;color:#9dff8a;text-shadow:0 0 12px rgba(157,255,138,.55);letter-spacing:.04em;white-space:nowrap}
+.vfo small{font-size:.38em;color:#7fcf70;letter-spacing:.2em;margin-left:8px}
+.sub{font:13px "Courier New",monospace;color:#7fcf70;letter-spacing:.12em;margin-top:6px}
+.clocks{font:700 15px "Courier New",monospace;color:#ffcf7a;text-shadow:0 0 8px rgba(255,180,70,.45);text-align:right}
+.clocks div{margin:3px 0}.clocks span{color:#a8875a;font-weight:400;margin-right:6px}
+.meter{grid-column:1/-1;display:flex;align-items:center;gap:10px;font:11px "Courier New",monospace;color:#7fcf70;letter-spacing:.1em}
+.bar{flex:1;height:10px;border-radius:5px;background:#132414;overflow:hidden;box-shadow:inset 0 1px 3px #000}
+.bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#59e07a,#c8f05a 60%,#ffb347 85%,#ff5a3c);transition:width .25s}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.keys button{font:700 12px "Courier New",monospace;letter-spacing:.12em;color:#2a1c10;background:linear-gradient(180deg,#f0dcb0,#c9a86a);
+  border:0;border-radius:8px;padding:9px 13px;cursor:pointer;box-shadow:0 3px 0 #6b5236,0 4px 8px rgba(0,0,0,.4)}
+.keys button[aria-selected=true]{background:linear-gradient(180deg,#ffcf7a,#e09a3a);transform:translateY(2px);box-shadow:0 1px 0 #6b5236}
+.panel{display:none;background:#f6ecd6;color:#2a1c10;border-radius:12px;padding:16px 18px;border:1px solid #c9a86a;min-height:250px}
+.panel.on{display:block}
+.panel h2{font:700 20px Georgia,serif;margin:0 0 4px;color:#4a2d14}
+.panel p{margin:6px 0 10px}
+label{font:700 12px "Courier New",monospace;letter-spacing:.1em;text-transform:uppercase;color:#6b5236;display:block;margin-bottom:4px}
+input[type=text]{font:700 18px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px;border:2px solid #c9a86a;border-radius:8px;background:#fffaf0;width:220px;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:6px 0 12px}
+.act{font:700 13px "Courier New",monospace;letter-spacing:.08em;background:#4a2d14;color:#ffcf7a;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+.act:hover{background:#6b3d18}
+.out{font:700 17px/1.7 "Courier New",monospace;background:#1c140e;color:#9dff8a;border-radius:8px;padding:10px 12px;word-break:break-word;min-height:46px}
+.big{font:700 34px/1.1 "Courier New",monospace;color:#4a2d14}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.card{background:#fffaf0;border:1px solid #d9c49a;border-radius:10px;padding:10px;cursor:pointer;min-height:84px;perspective:600px}
+.card b{font:700 20px "Courier New",monospace;color:#4a2d14;display:block}
+.card span{font-size:13px;color:#5b4630}
+.card.flip b{font-size:14px;font-family:Georgia,serif;color:#2a1c10}
+.muted{color:#7a6448;font-size:13px}
+a{color:#8a4b12}
+.foot{margin-top:12px;text-align:center;font:12px "Courier New",monospace;letter-spacing:.2em;color:#a08a68}
+.compass{width:120px;height:120px;border-radius:50%;border:3px solid #c9a86a;position:relative;background:radial-gradient(#fffaf0,#efe0c0);flex:none}
+.compass i{position:absolute;left:50%;top:10px;width:4px;height:50px;margin-left:-2px;background:linear-gradient(#c0392b,#c0392b 70%,transparent);transform-origin:50% 50px;border-radius:2px;transition:transform .8s}
+.compass em{position:absolute;font:700 11px "Courier New",monospace;color:#6b5236;font-style:normal}
+@media (max-width:640px){.glass{grid-template-columns:1fr}.clocks{text-align:left}}
+</style>
+</head>
+<body>
+<div class="rig"><div class="face">
+  <div class="top">
+    <div class="badge">PU2TQF &middot; Station console &middot; GG66</div>
+    <div class="lamps"><span><i class="lamp pwr"></i>PWR</span><span><i class="lamp rx"></i>RX</span><span><i class="lamp tx" id="txl"></i>TX</span></div>
+  </div>
+  <div class="glass">
+    <div>
+      <div class="vfo" id="vfo">28.074.000<small>USB</small></div>
+      <div class="sub" id="mode">FT8 &middot; 10 METRES &middot; 5 W QRP &middot; uSDX+</div>
+    </div>
+    <div class="clocks">
+      <div><span>UTC</span><b id="utc">--:--:--</b></div>
+      <div><span>SÃO PAULO</span><b id="loc">--:--:--</b></div>
+      <div><span>FT8 SLOT</span><b id="slot">--</b></div>
+    </div>
+    <div class="meter">S<div class="bar"><i id="sm"></i></div><span id="sv">S5</span></div>
+  </div>
+
+  <div class="keys" role="tablist">
+    <button role="tab" aria-selected="true" data-p="band">BAND</button>
+    <button role="tab" aria-selected="false" data-p="cw">CW KEY</button>
+    <button role="tab" aria-selected="false" data-p="spell">PHONETIC</button>
+    <button role="tab" aria-selected="false" data-p="path">PATH</button>
+    <button role="tab" aria-selected="false" data-p="q">Q-CODES</button>
+    <button role="tab" aria-selected="false" data-p="qsl">MY QSL</button>
+  </div>
+
+  <section class="panel on" id="band">
+    <h2>Pick a band, see where I live on the dial</h2>
+    <p>Each button tunes the display above to a frequency my station actually uses. Tap one.</p>
+    <div class="grid2" id="bands"></div>
+    <p class="muted" style="margin-top:12px">The uSDX+ stays on 10 m with about 5 W. The Xiegu G90 is the new radio for the other HF bands. Dial frequencies, not a live readout of the rig.</p>
+  </section>
+
+  <section class="panel" id="cw">
+    <h2>Send me a CQ in Morse</h2>
+    <p>Type your callsign and press the key. The console sends <b>PU2TQF DE YOURCALL K</b> in CW, the way a call sounds on the air.</p>
+    <div class="row">
+      <div><label for="cwcall">Your callsign</label><input type="text" id="cwcall" maxlength="10" placeholder="N0CALL"></div>
+      <div><label for="wpm">Speed <span id="wpmv">18</span> WPM</label><input type="range" id="wpm" min="8" max="30" value="18"></div>
+      <button class="act" id="cwgo">&#9654; KEY IT</button>
+    </div>
+    <div class="out" id="cwout">-.-. --.-</div>
+    <p class="muted">Turn your volume down a bit first. I am still learning CW myself, at a gentle speed.</p>
+  </section>
+
+  <section class="panel" id="spell">
+    <h2>How your call sounds on voice</h2>
+    <p>The ITU phonetic alphabet, as we say callsigns on the radio.</p>
+    <div class="row"><div><label for="spcall">Callsign</label><input type="text" id="spcall" maxlength="12" value="PU2TQF"></div><button class="act" id="spgo">SPELL IT</button></div>
+    <div class="out" id="spout"></div>
+  </section>
+
+  <section class="panel" id="path">
+    <h2>How far is your shack from mine?</h2>
+    <p>Enter your Maidenhead grid locator (4 or 6 characters). The console works out the great-circle distance and the beam heading from my public locator, GG66.</p>
+    <div class="row"><div><label for="grid">Your grid</label><input type="text" id="grid" maxlength="6" placeholder="FN31pr"></div><button class="act" id="pgo">MEASURE</button></div>
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <div class="compass"><i id="needle"></i><em style="left:54px;top:2px">N</em><em style="right:4px;top:52px">E</em><em style="left:55px;bottom:2px">S</em><em style="left:4px;top:52px">W</em></div>
+      <div><div class="big" id="dist">&mdash; km</div><div id="pinfo" class="muted">My farthest QSO so far: JA2JNA in Japan, 18,520 km, with 5 W.</div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="q">
+    <h2>Speak radio: Q-codes and shorthand</h2>
+    <p>Tap a card to flip it.</p>
+    <div class="grid2" id="qcards"></div>
+  </section>
+
+  <section class="panel" id="qsl">
+    <h2>Did we make a contact?</h2>
+    <p>Every QSO gets its own retro postcard with a real photo of Brazil. Type your callsign to open yours.</p>
+    <div class="row"><div><label for="qcall">Your callsign</label><input type="text" id="qcall" maxlength="12" placeholder="N0CALL"></div><button class="act" id="qgo">FIND MY POSTCARD</button></div>
+    <p class="muted">Electronic confirmations go out through LoTW, eQSL, QRZ Logbook and Club Log. The postcard is an extra souvenir.</p>
+  </section>
+
+  <div class="foot">&middot;&ndash;&ndash;&middot;&nbsp; 73 DE PU2TQF &nbsp;&middot;&ndash;&ndash;&middot;</div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+function tick(){const d=new Date();$('utc').textContent=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds());
+ $('loc').textContent=d.toLocaleTimeString('en-GB',{timeZone:'America/Sao_Paulo'});
+ const s=d.getUTCSeconds()%15;$('slot').textContent=(Math.floor(d.getUTCSeconds()/15)%2?'ODD ':'EVEN ')+(15-s)+'s';}
+setInterval(tick,250);tick();
+let lvl=5;setInterval(()=>{lvl=Math.max(1,Math.min(9,lvl+(Math.random()*3-1.5)));$('sm').style.width=(lvl/9*100)+'%';$('sv').textContent='S'+Math.round(lvl);},400);
+
+document.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.keys button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));});
+
+const BANDS=[['10 m','28.074.000','USB','FT8 · 5 W QRP · uSDX+','My home band: FT8 every day'],['10 m','28.180.000','USB','FT4 · 5 W QRP','Faster cousin of FT8'],['10 m','28.124.600','USB','WSPR · beacon','Who hears my 5 W signal?'],['10 m','28.078.000','USB','JS8CALL · keyboard chat','Slow, sturdy text QSOs'],['10 m','28.050.000','CW','CW · straight key','Where I practise Morse'],['70 cm','438.800.000','DMR','DMR · BRANDMEISTER · HOTSPOT','Digital voice, TG 91 and friends'],['70 cm','438.800.000','M17','M17 · QRV HOTSPOT · DM-1701','Open digital voice'],['1090','1090.000.000','ADS-B','ADS-B · SDR RECEIVER · T-SBGR70','Listening to aircraft']];
+const bw=$('bands');BANDS.forEach(b=>{const c=document.createElement('div');c.className='card';c.innerHTML='<b>'+b[0]+'</b><span>'+b[4]+'</span>';
+ c.onclick=()=>{$('vfo').innerHTML=b[1]+'<small>'+b[2]+'</small>';$('mode').textContent=b[3];};bw.appendChild(c);});
+
+const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..','0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','/':'-..-.'};
+$('wpm').oninput=e=>$('wpmv').textContent=e.target.value;
+let ac;
+$('cwgo').onclick=()=>{const call=($('cwcall').value||'N0CALL').toUpperCase().replace(/[^A-Z0-9/]/g,'');const msg='PU2TQF DE '+call+' K';
+ $('cwout').textContent=msg.split(' ').map(w=>[...w].map(c=>MORSE[c]||'').join(' ')).join('   /   ');
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();const u=1.2/(+$('wpm').value);let t=ac.currentTime+0.1;
+ const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=650;g.gain.value=0;o.connect(g).connect(ac.destination);o.start(t);
+ const tx=$('txl');
+ for(const w of msg.split(' ')){for(const ch of w){for(const s of (MORSE[ch]||'')){const len=s==='.'?u:3*u;g.gain.setTargetAtTime(.25,t,.004);g.gain.setTargetAtTime(0,t+len,.004);
+   setTimeout(()=>tx.classList.add('on'),(t-ac.currentTime)*1000);setTimeout(()=>tx.classList.remove('on'),(t+len-ac.currentTime)*1000);t+=len+u;}t+=2*u;}t+=4*u;}
+ o.stop(t+.2);};
+
+const PH={A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu','0':'Zero','1':'One','2':'Two','3':'Three','4':'Four','5':'Five','6':'Six','7':'Seven','8':'Eight','9':'Nine','/':'Stroke'};
+const spell=()=>{$('spout').textContent=[...$('spcall').value.toUpperCase()].filter(c=>PH[c]).map(c=>PH[c]).join(' · ');};
+$('spgo').onclick=spell;spell();
+
+function g2ll(g){g=g.trim().toUpperCase();if(!/^[A-R]{2}[0-9]{2}([A-X]{2})?$/.test(g))return null;
+ let lon=(g.charCodeAt(0)-65)*20-180,lat=(g.charCodeAt(1)-65)*10-90;lon+=+g[2]*2;lat+=+g[3];
+ if(g.length===6){lon+=(g.charCodeAt(4)-65)/12+1/24;lat+=(g.charCodeAt(5)-65)/24+1/48;}else{lon+=1;lat+=.5;}return[lat,lon];}
+const R=Math.PI/180,HOME=g2ll('GG66');
+$('pgo').onclick=()=>{const p=g2ll($('grid').value);if(!p){$('dist').textContent='Check the grid';return;}
+ const[l1,o1]=HOME,[l2,o2]=p;const dl=(l2-l1)*R,dlo=(o2-o1)*R;
+ const a=Math.sin(dl/2)**2+Math.cos(l1*R)*Math.cos(l2*R)*Math.sin(dlo/2)**2;const km=6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+ const y=Math.sin(dlo)*Math.cos(l2*R),x=Math.cos(l1*R)*Math.sin(l2*R)-Math.sin(l1*R)*Math.cos(l2*R)*Math.cos(dlo);const br=(Math.atan2(y,x)/R+360)%360;
+ $('dist').textContent=Math.round(km).toLocaleString('en-US')+' km';$('needle').style.transform='rotate('+br+'deg)';
+ $('pinfo').innerHTML='Beam heading from GG66: <b>'+Math.round(br)+'&deg;</b> &middot; '+Math.round(km*0.621371).toLocaleString('en-US')+' miles &middot; '+(km<18520?'closer than my farthest 5 W QSO (JA2JNA, 18,520 km). Very workable on 10 m when the band is open.':'farther than my record so far. Let&rsquo;s try to beat it!');};
+
+const Q=[['QRP','Low power: 5 W or less. My favourite way to operate.'],['QSO','A two-way contact. Every one counts.'],['QSL','I confirm receipt. Also the postcard we exchange.'],['QTH','Location. Mine is São Bernardo do Campo, Brazil.'],['QRZ?','Who is calling me?'],['QRM','Interference from other stations.'],['QRN','Natural noise, like static from storms.'],['QSB','Fading signal.'],['QSY','Change frequency.'],['CQ','A general call: anyone out there?'],['73','Best regards, the classic sign-off.'],['88','Love and kisses, among friends.'],['DX','A distant station, often another continent.'],['RST','Readability, Strength, Tone: the signal report.'],['SNR','Signal-to-noise in dB, the FT8 signal report.'],['TNX','Thanks!']];
+const qc=$('qcards');Q.forEach(([k,v])=>{const c=document.createElement('div');c.className='card';c.innerHTML='<b>'+k+'</b><span>tap to reveal</span>';
+ c.onclick=()=>{c.classList.toggle('flip');c.innerHTML=c.classList.contains('flip')?'<b>'+v+'</b><span>'+k+'</span>':'<b>'+k+'</b><span>tap to reveal</span>';};qc.appendChild(c);});
+
+$('qgo').onclick=()=>{const c=$('qcall').value.toUpperCase().replace(/[^A-Z0-9/]/g,'');if(c)window.open('https://qsl.moretes.com/#'+c,'_blank','noopener');};
+</script>
+</body>
+</html>
